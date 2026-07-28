@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Expert English | Student Records</title>
+
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP Core & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Base Styles and Dashboard Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/records.css">
+</head>
+
+<body>
+
+    <!-- Animated Background (from index.html) -->
+    <div class="glass-bg">
+        <div class="glass-orb orb-1"></div>
+        <div class="glass-orb orb-2"></div>
+        <div class="glass-orb orb-3"></div>
+        <div class="particles-container" id="particles"></div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-wrapper">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1 class="dashboard-title">Student Records</h1>
+
+            <div class="header-actions">
+                <div class="live-status" id="live-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connected</span>
+                </div>
+                <button id="refresh-btn" class="action-btn outline">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Refresh
+                </button>
+                <button id="export-csv-btn" class="action-btn primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Export CSV
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-male">0</div>
+                <div class="stat-label">Male Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-female">0</div>
+                <div class="stat-label">Female Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-adults">0</div>
+                <div class="stat-label">Adults</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-kids">0</div>
+                <div class="stat-label">Kids</div>
+            </div>
+        </div>
+
+        <!-- Toolbar (Search, Filters) -->
+        <div class="dashboard-toolbar">
+            <div class="toolbar-search">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search by Name, Phone, Parent, or Course...">
+            </div>
+
+            <div class="toolbar-filters">
+                <select id="filter-gender" class="filter-select">
+                    <option value="All">All Genders</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+
+                <select id="filter-education" class="filter-select">
+                    <option value="All">All Education Levels</option>
+                    <option value="Preschool">Preschool</option>
+                    <option value="Grade 1">Grade 1</option>
+                    <option value="Grade 2">Grade 2</option>
+                    <option value="Grade 3">Grade 3</option>
+                    <option value="Grade 4">Grade 4</option>
+                    <option value="Grade 5">Grade 5</option>
+                    <option value="Grade 6">Grade 6</option>
+                    <option value="Grade 7">Grade 7</option>
+                    <option value="Grade 8">Grade 8</option>
+                    <option value="Grade 9">Grade 9</option>
+                    <option value="Grade 10">Grade 10</option>
+                    <option value="Grade 11">Grade 11</option>
+                    <option value="Adult">Adult</option>
+                </select>
+
+                <select id="filter-course" class="filter-select">
+                    <option value="All">All Courses</option>
+                    <option value="English for Kids">English for Kids</option>
+                    <option value="Beginner English">Beginner English</option>
+                    <option value="Speaking English">Speaking English</option>
+                    <option value="Reading">Reading</option>
+                    <option value="Writing">Writing</option>
+                    <option value="Grammar">Grammar</option>
+                    <option value="Vocabulary">Vocabulary</option>
+                    <option value="Homework Help">Homework Help</option>
+                    <option value="IELTS Preparation">IELTS Preparation</option>
+                    <option value="General English">General English</option>
+                </select>
+
+                <button id="clear-filters-btn" class="action-btn text-btn">Clear</button>
+            </div>
+        </div>
+
+        <!-- Records Grid Container -->
+        <div class="grid-container">
+            <!-- Loading Skeleton -->
+            <div id="loading-state" class="loading-state cards-grid-skeleton">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="error-state" style="display: none;">
+                <div class="error-card">
+                    <svg viewBox="0 0 24 24" width="48" height="48" stroke="#8D1F1F" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <h3>Unable to connect to Google Sheets</h3>
+                    <p>Please check your connection and try again.</p>
+                    <button id="retry-btn" class="action-btn outline">Retry Connection</button>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" stroke-width="1.5" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                </svg>
+                <h3>No student records found.</h3>
+                <p>Try adjusting your search or filters.</p>
+            </div>
+
+            <!-- The JS targets this ID to show/hide the whole grid -->
+            <div class="cards-grid-wrapper" id="cards-wrapper" style="display: none;">
+                <!-- The JS targets this ID to append child cards -->
+                <div class="cards-grid" id="cards-grid-container">
+                    <!-- Cards populated by JS -->
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination" style="display: none;">
+                <span class="page-info" id="page-info">Showing 0-0 of 0</span>
+                <div class="page-controls">
+                    <button id="prev-page-btn" class="page-btn" disabled>&larr; Prev</button>
+                    <div id="page-numbers" class="page-numbers"></div>
+                    <button id="next-page-btn" class="page-btn" disabled>Next &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/records.js"></script>
+</body>
+
+</html>

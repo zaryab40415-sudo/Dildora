@@ -1,0 +1,709 @@
+/* ==========================================================================
+   Base Styles & Variables
+   ========================================================================== */
+:root {
+    /* Colors */
+    --clr-bg: #F7F3EC; /* Cream background */
+    --clr-text: #1A1A1A; /* Black typography */
+    --clr-accent: #8D1F1F; /* Deep Burgundy */
+    --clr-white: #FFFFFF;
+    
+    /* Fonts */
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Outfit', sans-serif;
+    
+    /* Timings */
+    --transition-smooth: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden; /* TRUE ONE-PAGE NO SCROLL */
+}
+
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    cursor: none; 
+}
+
+/* Hide scrollbar completely everywhere */
+::-webkit-scrollbar {
+    display: none;
+}
+* {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+::selection {
+    background: var(--clr-accent);
+    color: var(--clr-bg);
+}
+
+/* ==========================================================================
+   Custom Cursor
+   ========================================================================== */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--clr-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.custom-cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(141, 31, 31, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+body.hovering .custom-cursor {
+    width: 12px;
+    height: 12px;
+    background-color: var(--clr-bg);
+    mix-blend-mode: difference;
+}
+
+body.hovering .custom-cursor-follower {
+    width: 60px;
+    height: 60px;
+    border-color: var(--clr-accent);
+    background-color: rgba(141, 31, 31, 0.05);
+}
+
+/* ==========================================================================
+   Background Animations & Particles
+   ========================================================================== */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(circle, rgba(141,31,31,0.15) 0%, rgba(247,243,236,0) 70%);
+}
+
+.blob-2 {
+    bottom: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(141,31,31,0.1) 0%, rgba(247,243,236,0) 70%);
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: var(--clr-accent);
+    border-radius: 50%;
+    opacity: 0.2;
+}
+
+/* ==========================================================================
+   Hero Section Layout
+   ========================================================================== */
+.hero-section {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0 4vw;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1600px;
+    z-index: 10;
+    gap: 4vw;
+}
+
+.hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 700px;
+}
+
+/* Tutor Info */
+.tutor-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--clr-accent);
+    margin-bottom: 2vh;
+    visibility: hidden; /* For GSAP */
+}
+.tutor-separator {
+    color: rgba(141, 31, 31, 0.4);
+}
+.tutor-location, .tutor-profession {
+    color: rgba(26, 26, 26, 0.7);
+}
+
+.hero-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 7vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--clr-text);
+    margin-bottom: 2vh;
+    font-weight: 500;
+    visibility: hidden; 
+}
+
+/* Word reveal styling for SplitType */
+.word {
+    display: inline-block;
+}
+
+.hero-subheading {
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    color: rgba(26, 26, 26, 0.7);
+    margin-bottom: 5vh;
+    max-width: 90%;
+    font-weight: 300;
+    line-height: 1.6;
+    visibility: hidden;
+}
+
+.highlight-words {
+    display: block;
+    margin-top: 0.8rem;
+    font-weight: 500;
+    color: var(--clr-accent);
+}
+
+/* Magnetic CTA Button */
+.cta-wrapper {
+    position: relative;
+    display: inline-block;
+    visibility: hidden; /* For GSAP */
+}
+
+.cta-button {
+    background-color: var(--clr-accent);
+    color: var(--clr-bg);
+    border: none;
+    padding: clamp(1.2rem, 2vh, 1.4rem) clamp(2.5rem, 4vw, 3rem);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 1.2vw, 1.15rem);
+    font-weight: 500;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(141, 31, 31, 0.2);
+    /* GSAP handles transform during hover for magnetic effect */
+    transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.cta-button:hover {
+    box-shadow: 0 20px 50px rgba(141, 31, 31, 0.4);
+}
+.cta-button:hover::before {
+    opacity: 1;
+}
+.cta-button span {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Hero Illustration (SVG)
+   ========================================================================== */
+.hero-illustration {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+    visibility: hidden;
+    height: 100vh;
+    max-height: 85vh;
+}
+
+.main-svg {
+    width: 100%;
+    height: 100%;
+    max-width: 900px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,0.06));
+}
+
+/* ==========================================================================
+   Enrollment Modal (Glassmorphism)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(247, 243, 236, 0.2);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    z-index: 9000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2vh 2vw;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-container {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255,255,255,0.6);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* GSAP handles scale opening animation */
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--clr-text);
+    cursor: none;
+    opacity: 0.5;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+    z-index: 10;
+}
+.close-modal-btn:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.modal-header {
+    text-align: center;
+    padding: 3vh 0 1vh;
+    flex-shrink: 0;
+}
+.modal-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4.5vh, 2.8rem);
+    color: var(--clr-accent);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+}
+.modal-header p {
+    color: rgba(26, 26, 26, 0.6);
+    font-size: clamp(0.95rem, 1.5vh, 1.1rem);
+}
+
+/* Scrollable area inside modal only */
+.enrollment-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.2vh;
+    overflow-y: auto;
+    padding: 1vh 4vw 3vh;
+}
+
+.form-row {
+    display: flex;
+    gap: 1.5vw;
+}
+
+.form-group {
+    position: relative;
+    flex: 1;
+}
+.form-group.small {
+    flex: 0.5;
+}
+.form-group.row-inline {
+    display: flex;
+    align-items: center;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 2.4vh 1vw 0.8vh;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(26, 26, 26, 0.1);
+    border-radius: 14px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--clr-text);
+    outline: none;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+    cursor: none;
+    height: clamp(55px, 7.5vh, 65px);
+}
+
+input:focus, select:focus {
+    border-color: var(--clr-accent);
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.form-group label:not(.custom-radio):not(.radio-label) {
+    position: absolute;
+    top: 50%;
+    left: 1vw;
+    transform: translateY(-50%);
+    color: rgba(26, 26, 26, 0.5);
+    font-size: 0.95rem;
+    pointer-events: none;
+    transition: all 0.2s ease;
+}
+
+input:focus ~ label:not(.custom-radio):not(.radio-label),
+input:not(:placeholder-shown) ~ label:not(.custom-radio):not(.radio-label),
+select:valid ~ label.select-label {
+    top: 0.9vh;
+    font-size: 0.7rem;
+    color: var(--clr-accent);
+    transform: translateY(0);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-top: 2.8vh;
+    padding-bottom: 0.5vh;
+}
+
+.select-arrow {
+    position: absolute;
+    top: 50%;
+    right: 1.2vw;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(26, 26, 26, 0.5);
+    pointer-events: none;
+}
+
+.radio-group {
+    display: flex;
+    gap: 1.5vw;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(26, 26, 26, 0.1);
+    border-radius: 14px;
+    padding: 0 1vw;
+    height: clamp(55px, 7.5vh, 65px);
+    width: 100%;
+}
+.radio-label {
+    color: rgba(26, 26, 26, 0.5);
+    font-size: 0.95rem;
+}
+.custom-radio {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    cursor: none;
+}
+.custom-radio input {
+    position: absolute;
+    opacity: 0;
+    cursor: none;
+}
+.radio-mark {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(26, 26, 26, 0.3);
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    transition: all var(--transition-fast);
+}
+.custom-radio input:checked ~ .radio-mark {
+    border-color: var(--clr-accent);
+}
+.custom-radio input:checked ~ .radio-mark::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: var(--clr-accent);
+    border-radius: 50%;
+}
+
+.form-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1vh;
+    padding-top: 2vh;
+}
+.submit-btn {
+    background-color: var(--clr-text);
+    color: var(--clr-bg);
+    border: none;
+    padding: 0 3vw;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 320px;
+    height: clamp(55px, 7.5vh, 65px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+.submit-btn:hover {
+    background-color: var(--clr-accent);
+}
+.submit-btn:disabled {
+    opacity: 0.7;
+}
+.btn-text {
+    transition: opacity 0.3s;
+}
+.loader {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.success-checkmark {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.submit-btn.loading .btn-text {
+    opacity: 0;
+    visibility: hidden;
+}
+.submit-btn.loading .loader {
+    opacity: 1;
+    visibility: visible;
+}
+.submit-btn.success {
+    background-color: #2E7D32;
+}
+.submit-btn.success .btn-text,
+.submit-btn.success .loader {
+    opacity: 0;
+    visibility: hidden;
+}
+.submit-btn.success .success-checkmark {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+.form-status {
+    font-size: 0.9rem;
+    height: 1.5rem;
+    color: var(--clr-accent);
+}
+
+/* ==========================================================================
+   Responsive Design - Ensuring NO Overflow ever
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+        justify-content: space-evenly;
+        gap: 2vh;
+    }
+    
+    .hero-content {
+        align-items: center;
+        text-align: center;
+        max-width: 100%;
+        margin-top: 3vh;
+        flex: 0 1 auto;
+    }
+
+    .tutor-info {
+        justify-content: center;
+    }
+    
+    .hero-heading {
+        font-size: clamp(3rem, 8vw, 5rem);
+    }
+    
+    .hero-subheading {
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 4vh;
+    }
+    
+    .hero-illustration {
+        flex: 1;
+        width: 100%;
+        max-height: 48vh; 
+    }
+    
+    .main-svg {
+        height: 100%;
+        width: auto;
+        max-width: 90vw;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 2vh;
+    }
+}
+
+@media (max-width: 768px) {
+    
+    .modal-container {
+        padding: 0;
+    }
+    .modal-header {
+        padding: 3vh 0 1vh;
+    }
+    .enrollment-form {
+        padding: 1vh 5vw 3vh;
+    }
+
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, .radio-group {
+        padding-left: 4vw;
+        padding-right: 4vw;
+    }
+    
+    .form-group label:not(.custom-radio):not(.radio-label) {
+        left: 4vw;
+    }
+    .select-arrow {
+        right: 4vw;
+    }
+
+    /* Disable custom cursor on mobile */
+    .custom-cursor, .custom-cursor-follower {
+        display: none;
+    }
+    
+    body, a, button, input, select, .custom-radio {
+        cursor: auto !important;
+    }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero-heading {
+        font-size: 2.5rem;
+    }
+    .hero-subheading {
+        font-size: 0.9rem;
+        margin-bottom: 2vh;
+    }
+    .cta-button {
+        padding: 0.8rem 1.5rem;
+    }
+    .hero-illustration {
+        max-height: 65vh;
+    }
+    .form-row {
+        flex-direction: row;
+        gap: 1.5vw;
+    }
+}
